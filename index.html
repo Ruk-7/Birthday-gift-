@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ff758c,#ff7eb3,#ffb199);
+}
+
+.card{
+    text-align:center;
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(10px);
+    padding:30px;
+    border-radius:20px;
+    color:white;
+    max-width:90%;
+    width:400px;
+    box-shadow:0 0 25px rgba(255,255,255,0.3);
+    animation:float 3s ease-in-out infinite;
+}
+
+h1{
+    font-size:2.5rem;
+    margin-bottom:15px;
+    text-shadow:0 0 10px rgba(255,255,255,0.8);
+}
+
+p{
+    font-size:1.1rem;
+    line-height:1.6;
+}
+
+.cake{
+    font-size:80px;
+    margin-bottom:15px;
+    animation:bounce 2s infinite;
+}
+
+@keyframes bounce{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-12px);}
+}
+
+@keyframes float{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-10px);}
+}
+
+.confetti{
+    position:absolute;
+    width:10px;
+    height:10px;
+    top:-20px;
+    opacity:0.8;
+    animation:fall linear infinite;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(110vh) rotate(720deg);
+    }
+}
+
+@media (max-width:600px){
+    h1{
+        font-size:2rem;
+    }
+
+    p{
+        font-size:1rem;
+    }
+
+    .cake{
+        font-size:65px;
+    }
+
+    .card{
+        width:90%;
+        padding:25px;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+    <div class="cake">🎂</div>
+    <h1>Happy Birthday!</h1>
+    <p>
+        Wishing you a day filled with happiness,
+        laughter, love, and unforgettable memories.
+        May all your dreams come true and your year
+        ahead be filled with success and joy! 🎉✨
+    </p>
+</div>
+
+<script>
+const colors = [
+    "#ff0","#0ff","#f0f",
+    "#ff4d4d","#4dff4d",
+    "#4d4dff","#ffffff"
+];
+
+for(let i=0;i<150;i++){
+    let confetti = document.createElement("div");
+    confetti.classList.add("confetti");
+
+    confetti.style.left = Math.random()*100 + "vw";
+    confetti.style.backgroundColor =
+        colors[Math.floor(Math.random()*colors.length)];
+
+    confetti.style.width =
+        confetti.style.height =
+        (Math.random()*8+5) + "px";
+
+    confetti.style.animationDuration =
+        (Math.random()*4+3) + "s";
+
+    confetti.style.animationDelay =
+        Math.random()*5 + "s";
+
+    document.body.appendChild(confetti);
+}
+</script>
+
+</body>
+</html>
